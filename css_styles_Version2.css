@@ -179,7 +179,7 @@ body{
 }
 }
 .hero-inner{max-width:100%; margin:0 auto}
-.hero-grid{ display:grid; grid-template-columns: 220px 1fr; gap:2rem; align-items:center }
+.hero-grid{ display:grid; grid-template-columns: 1fr 220px; gap:2rem; align-items:center }
 .hero-content{ min-width:0 }
 
 /* Futuristic heading with gradient */
@@ -197,7 +197,7 @@ body{
 }
 
 /* Hexagonal avatar with glow */
-.hero-avatar{ display:flex; justify-content:flex-start; align-items:center; }
+.hero-avatar{ display:flex; justify-content:flex-end; align-items:center; }
 .hero-avatar img{ 
   width:200px; 
   height:200px; 
@@ -224,8 +224,8 @@ body{
 
 /* Place avatar on the left, content on the right for larger screens */
 @media (min-width: 700px){
-  .hero-content{ grid-column: 2 }
-  .hero-avatar{ grid-column: 1 }
+  .hero-content{ grid-column: 1 }
+  .hero-avatar{ grid-column: 2 }
 }
 
 /* Ensure subtitle aligns with the bio paragraph */
@@ -701,23 +701,45 @@ h1, h2, h3 { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 /* Education section */
 .education{ margin-top:2rem; padding:1rem 0 }
-.education-list{ display:grid; gap:1rem }
-.education-item{ display:grid; grid-template-columns: 1fr 160px; gap:0.6rem; align-items:start; padding:0.6rem; border-radius:8px; border:1px solid rgba(255,255,255,0.02); background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03)) }
+.education-list{ position:relative; display:grid; gap:1rem }
+.education-list::before{ content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background: rgba(110,166,255,0.12) }
+.education-item{ position:relative; display:grid; grid-template-columns: 1fr 160px; gap:0.6rem; align-items:start; padding:0.8rem 0.8rem 0.8rem 1.2rem; border-radius:12px; border:1px solid rgba(255,255,255,0.06); background: linear-gradient(180deg, rgba(20,28,33,0.55), rgba(16,22,26,0.35)); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.education-item::before{ content:""; position:absolute; left:3px; top:1.15rem; width:10px; height:10px; border-radius:50%; background: var(--accent); box-shadow:0 0 0 3px rgba(110,166,255,0.15) }
+.education-item:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 20px var(--accent-glow) }
 .education-item h3{ margin:0 0 0.2rem 0; font-size:1rem }
-.edu-degree{ font-weight:700; margin:0 0 0.25rem 0 }
+.edu-degree{ display:inline-block; font-weight:700; margin:0.1rem 0 0.35rem 0; padding:0.28rem 0.65rem; border:1px solid var(--accent); border-radius:999px; background: var(--accent); color: var(--bg); font-family: var(--font-mono); font-size:0.85rem; letter-spacing:0.04em; box-shadow: 0 0 12px var(--accent-glow); }
 .edu-meta{ margin:0 0 0.4rem 0; color:var(--muted); font-weight:600 }
 .edu-focus { margin:0 0 0.4rem 0; color:var(--muted); font-size:0.95rem }
-.edu-right{ text-align:right }
-.edu-dates{ margin:0 0 0.25rem 0; color:var(--muted); font-weight:600 }
+.edu-right{ text-align:right; display:flex; justify-content:flex-end }
+.edu-dates{ align-self:start; margin:0; color:var(--bg); background: var(--accent-2); padding:0.2rem 0.5rem; border-radius:6px; font-weight:700; font-size:0.85rem; letter-spacing:0.02em }
+
+/* University name link color in Education section */
+.education-item h3 a{
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition), text-shadow var(--transition);
+}
+.education-item h3 a:hover,
+.education-item h3 a:focus{
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 @media (min-width:880px){
   .education-list{ grid-template-columns: repeat(2, 1fr); gap:1.2rem }
 }
 
 @media (max-width:720px){
-  .education-item{ grid-template-columns: 1fr; }
-  .edu-right{ text-align:left; margin-top:0.4rem }
+  .education-item{ grid-template-columns: 1fr; padding-left:1.1rem }
+  .edu-right{ text-align:left; margin-top:0.4rem; justify-content:flex-start }
 }
+
+/* Featured section spacing */
+.featured{ margin-top:2rem; padding:1rem 0 }
+
+/* Teaching section spacing */
+.teaching{ margin-top:2rem; padding:1rem 0 }
 
 /* skill icon */
 .skill{ display:inline-flex; align-items:center; gap:0.45rem }
