@@ -1,430 +1,427 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Indumathi Madhu — Home</title>
-  <meta name="description" content="Portfolio and projects of Indumathi Madhu — web developer and designer." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css_styles_Version2.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indumathi Madhu</title>
+<meta name="description" content="Indumathi Madhu — PhD student at The George Washington University working on security of autonomous and cyber-physical systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #22252a;
+    --muted: #6b6f76;
+    --rule: #e6e3dc;
+    --accent: #2f6f6a;
+    --accent-soft: #e8f1ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181b;
+      --text: #e6e4df;
+      --muted: #9a9ea5;
+      --rule: #2b2e33;
+      --accent: #7fc0b8;
+      --accent-soft: #1f2a29;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  header.top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; gap: 16px;
+  }
+  .brand { font-family: "Newsreader", Georgia, serif; font-size: 1.2rem; font-weight: 500; color: var(--text); }
+  nav { display: flex; gap: 20px; font-size: .9rem; flex-wrap: wrap; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* intro */
+  .intro {
+    display: grid; grid-template-columns: 1fr 200px; gap: 40px;
+    align-items: center; padding: 64px 0 48px;
+  }
+  .intro h1 {
+    font-family: "Newsreader", Georgia, serif; font-weight: 500;
+    font-size: 2.6rem; line-height: 1.15; margin: 0 0 6px;
+  }
+  .intro .role { color: var(--muted); margin: 0 0 20px; }
+  .intro p { margin: 0 0 14px; }
+  .intro img {
+    width: 200px; height: 250px; object-fit: cover; border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: .92rem; }
+  .links a { display: inline-flex; align-items: center; gap: 6px; }
+  .links svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .interests li {
+    background: var(--accent-soft); color: var(--accent);
+    font-size: .8rem; padding: 3px 10px; border-radius: 999px;
+  }
+
+  /* sections */
+  section { padding: 36px 0; border-top: 1px solid var(--rule); scroll-margin-top: 64px; }
+  h2 {
+    font-family: "Newsreader", Georgia, serif; font-weight: 500;
+    font-size: 1.55rem; margin: 0 0 22px;
+  }
+
+  /* entries (education / experience / projects) */
+  .entry { display: grid; grid-template-columns: 120px 1fr; gap: 20px; margin-bottom: 22px; }
+  .entry:last-child { margin-bottom: 0; }
+  .when { color: var(--muted); font-size: .85rem; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .entry h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+  .entry .where { color: var(--muted); font-size: .92rem; margin: 0; }
+  .entry p, .entry ul { margin: 6px 0 0; font-size: .95rem; }
+  .entry ul { padding-left: 18px; }
+  .entry li { margin-bottom: 3px; }
+
+  .project h3 a { color: var(--text); }
+  .project .tags { color: var(--accent); font-size: .8rem; margin: 2px 0 0; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 120px 1fr; gap: 10px 20px; font-size: .95rem; margin: 0; }
+  .skills dt { color: var(--muted); font-size: .85rem; padding-top: 2px; }
+  .skills dd { margin: 0; }
+
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .intro { grid-template-columns: 1fr; padding-top: 40px; gap: 24px; }
+    .intro img { order: -1; width: 140px; height: 175px; }
+    .intro h1 { font-size: 2.1rem; }
+    .entry, .skills { grid-template-columns: 1fr; gap: 2px; }
+    .entry { margin-bottom: 20px; }
+    .skills dd { margin-bottom: 10px; }
+  }
+</style>
 </head>
-<body class="page-home">
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">Indumathi Madhu</a>
+<body>
 
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
-          <rect width="18" height="2" rx="1"></rect>
-          <rect y="5" width="18" height="2" rx="1"></rect>
-          <rect y="10" width="18" height="2" rx="1"></rect>
-        </svg>
-      </button>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Indumathi Madhu</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#papers">Papers</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="assets/Indumathi_Madhu_CV.pdf">CV</a>
+    </nav>
+  </div>
+</header>
 
-      <nav id="site-nav" class="site-nav" role="navigation" aria-label="Primary">
-        <ul>
-          <li><a href="#hero-title">Home</a></li>
-          <li><a href="#education-heading">About</a></li>
-          <li><a href="#featured-heading">Projects</a></li>
-          <li><a href="#connect-heading">Contact</a></li>
-          <li><a href="assets/Indumathi_Madhu_Resume.pdf" class="btn primary resume-link" id="resume-link-nav">Download Resume</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<main class="wrap">
 
-  <main class="container" id="content" role="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <h1 id="hero-title">Hi — I'm Indu</h1>
-            <p class="subtitle-primary">PhD student @ The George Washington University</p>
-            <p class="subtitle-secondary"><span class="typing-text">Building smarter, safer autonomous systems</span><span class="cursor">|</span></p>
-            <p class="bio-justified">I love building things especially autonomous rovers and systems that move and think on their own. My journey into security started during my undergrad, when a grey-hat hacker's session completely changed how I viewed technology. Since then, I've been fascinated by the idea of making autonomous systems not just intelligent, but secure and dependable. Today, my work focuses on cyber-physical system security, where I get to combine my love for hands-on engineering with solving complex, real-world problems.</p>
-
-            <p class="hero-actions">
-              <a class="btn primary" href="#featured-heading">View Projects</a>
-              <a class="btn" href="assets/Indumathi_Madhu_Resume.pdf" id="resume-link">Resume</a>
-            </p>
-          </div>
-
-          <div class="hero-avatar" aria-hidden="true">
-            <img src="assets/avatar-400.jpg"
-                 srcset="assets/avatar-200.jpg 200w, assets/avatar-400.jpg 400w, assets/avatar-800.jpg 800w"
-                 sizes="(max-width: 520px) 130px, 220px"
-                 alt="Indu's photo"
-                 loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="education" aria-labelledby="education-heading">
-      <h2 id="education-heading">Education</h2>
-
-      <div class="education-list">
-          <div class="education-item">
-            <div class="edu-left">
-              <h3><a href="https://www.gwu.edu" target="_blank" rel="noopener">The George Washington University, Washington, DC, USA</a></h3>
-              <p class="edu-degree">Ph.D. in Computer Science</p>
-              <p class="edu-focus">Focus: V2X Security, Sensor Security, Autonomous navigation, 3D perception, multi-modal sensor fusion.</p>
-               <!-- coursework and GPA removed -->
-            </div>
-            <div class="edu-right">
-              <p class="edu-dates">Aug 2024 – Present</p>
-               <!-- coursework and GPA removed -->
-            </div>
-          </div>
-
-          <div class="education-item">
-            <div class="edu-left">
-              <h3><a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener">Birla Institute of Technology &amp; Science, Hyderabad, India</a></h3>
-              <p class="edu-degree">M.Tech. Software Systems (Cybersecurity)</p>
-               <!-- coursework and GPA removed -->
-            </div>
-            <div class="edu-right">
-              <p class="edu-dates">Jan 2020 – Jul 2022</p>
-               <!-- coursework and GPA removed -->
-            </div>
-          </div>
-
-          <div class="education-item">
-            <div class="edu-left">
-              <h3><a href="https://b-u.ac.in" target="_blank" rel="noopener">Bharathiar University, Coimbatore, India</a></h3>
-              <p class="edu-degree">M.Sc. Computer Science</p>
-               <!-- coursework and GPA removed -->
-            </div>
-            <div class="edu-right">
-              <p class="edu-dates">May 2016 – May 2019</p>
-               <!-- coursework and GPA removed -->
-            </div>
-          </div>
-
-          <div class="education-item">
-            <div class="edu-left">
-              <h3><a href="https://hindusthan.net" target="_blank" rel="noopener">Hindusthan College of Arts and Science, Coimbatore, India</a></h3>
-              <p class="edu-degree">BCA</p>
-               <!-- coursework and GPA removed -->
-            </div>
-            <div class="edu-right">
-              <p class="edu-dates">Jul 2013 – May 2016</p>
-               <!-- coursework and GPA removed -->
-            </div>
-          </div>
-        </div>
-    </section>
-
-    <section class="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
-      <p class="lead">A selection of technologies and areas I work with.</p>
-
-        <!-- icons removed — skills displayed as plain text per request -->
-
-      <div class="skills-cards">
-        <div class="skill-card">
-          <h3>Programming</h3>
-          <div class="skills-grid">
-            <span class="skill">Python (primary)</span>
-            <span class="skill">C</span>
-            <span class="skill">SQL</span>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <h3>ML / DL Frameworks</h3>
-          <div class="skills-grid">
-            <span class="skill">PyTorch</span>
-            <span class="skill">TensorFlow</span>
-            <span class="skill">Keras</span>
-            <span class="skill">Scikit-learn</span>
-            <span class="skill">NumPy</span>
-            <span class="skill">OpenCV</span>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <h3>Autonomous Systems / Robotics</h3>
-          <div class="skills-grid">
-            <span class="skill">Path planning</span>
-            <span class="skill">SLAM</span>
-            <span class="skill">Localization</span>
-            <span class="skill">Mapping</span>
-            <span class="skill">Visual odometry</span>
-            <span class="skill">3D object detection &amp; tracking</span>
-            <span class="skill">Semantic segmentation</span>
-            <span class="skill">Multi-modal sensor fusion</span>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <h3>Tools &amp; Platforms</h3>
-          <div class="skills-grid">
-            <span class="skill">ROS</span>
-            <span class="skill">Docker</span>
-            <span class="skill">Git</span>
-            <span class="skill">Linux</span>
-            <span class="skill">NVIDIA Jetson</span>
-            <span class="skill">VehicleSpy</span>
-            <span class="skill">Vector</span>
-            <span class="skill">PCAN View</span>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <h3>Computing Environments</h3>
-          <div class="skills-grid">
-            <span class="skill">Windows</span>
-            <span class="skill">Linux (Kali &amp; Ubuntu)</span>
-            <span class="skill">Arduino</span>
-            <span class="skill">Raspberry Pi</span>
-            <span class="skill">NVIDIA GPU</span>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <h3>Hardware</h3>
-          <div class="skills-grid">
-            <span class="skill">PCAN</span>
-            <span class="skill">ValueCAN 4-2 EL</span>
-            <span class="skill">NI</span>
-            <span class="skill">Kvaser leaf light v2</span>
-            <span class="skill">OBD-II connector</span>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <h3>Soft Skills</h3>
-          <div class="skills-grid">
-            <span class="skill">Research mentoring</span>
-            <span class="skill">Systematic thinking</span>
-            <span class="skill">Collaborative teamwork</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="featured" aria-labelledby="featured-heading">
-      <h2 id="featured-heading">Featured Projects</h2>
-        <!-- Removed older placeholder projects; keeping featured projects below -->
-        </article>
-        <article class="project-card project-vo">
-          <a class="project-link" href="projects.html#project-4">
-            <!-- image removed: featured card is content-only -->
-            <div class="project-body">
-              <h3>Visual Odometry &amp; 3D Mapping for Rover Navigation</h3>
-              <p class="meta"><strong>LiDAR · Computer Vision · Robotics</strong></p>
-              <p class="excerpt"><strong>Method:</strong> Feature extraction, motion estimation, and sparse 3D map reconstruction using LiDAR and camera data. <strong>Result:</strong> Robust 3D mapping for autonomous rover navigation.</p>
-            </div>
-          </a>
-        </article>
-
-        <article class="project-card">
-          <a class="project-link" href="projects.html#project-5">
-            <!-- image removed: featured card is content-only -->
-            <div class="project-body">
-              <h3>AI-based IDS for Automotive Networks</h3>
-              <p class="meta"><strong>Machine Learning · Cybersecurity</strong></p>
-              <p class="excerpt"><strong>Method:</strong> Trained models on in-vehicle network data to detect anomalies. <strong>Result:</strong> Early detection of abusive or unsafe network behavior.</p>
-            </div>
-          </a>
-        </article>
-
-        <article class="project-card">
-          <a class="project-link" href="projects.html#project-6">
-            <!-- image removed: featured card is content-only -->
-            <div class="project-body">
-              <h3>OVERTON: Real-Time Vehicle Network Anomaly Detection</h3>
-              <p class="meta"><strong>Embedded · Edge · Security</strong></p>
-              <p class="excerpt"><strong>Method:</strong> Edge deployment on Raspberry Pi and Jetson Nano. <strong>Result:</strong> Real-time anomaly detection in vehicle networks.</p>
-            </div>
-          </a>
-        </article>
-
-        <article class="project-card">
-          <a class="project-link" href="projects.html#project-7">
-            <!-- image removed: featured card is content-only -->
-            <div class="project-body">
-              <h3>BITLabs Remote Control</h3>
-              <p class="meta"><strong>Remote Access · Robotics</strong></p>
-              <p class="excerpt"><strong>Method:</strong> Secure remote desktop orchestration for lab devices. <strong>Result:</strong> Reliable access to physical robotics setups from anywhere.</p>
-            </div>
-          </a>
-        </article>
-
-        <article class="project-card">
-          <a class="project-link" href="projects.html#project-8">
-            <!-- image removed: featured card is content-only -->
-            <div class="project-body">
-              <h3>Privacy-Preserving ITS Services with Homomorphic Encryption</h3>
-              <p class="meta"><strong>Privacy · ML · ITS</strong></p>
-              <p class="excerpt"><strong>Method:</strong> ML for CO2 prediction on encrypted vehicle data (HE). <strong>Result:</strong> Privacy-preserving ITS insights without revealing raw data.</p>
-            </div>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <section class="teaching" aria-labelledby="teaching-heading">
-      <h2 id="teaching-heading">Teaching &amp; Mentoring</h2>
-
-      <ul class="teaching-list">
-        <li class="teaching-item">
-          <div class="teach-row">
-            <span class="teach-role">Teaching Assistant</span>
-            <span class="teach-sep">•</span>
-            <span class="teach-org">Design of Autonomous Systems Lab, The George Washington University</span>
-            <span class="teach-year">(2024 – 2025)</span>
-          </div>
-          <ul class="teach-bullets">
-            <li>Led labs in <strong>Python</strong>, <strong>Algorithms</strong>, <strong>Object Detection</strong>, <strong>ROS</strong>, and <strong>Linux</strong>.</li>
-            <li>Guided projects on <strong>ROS waypoint navigation</strong>, <strong>traffic sign detection</strong>, <strong>Raspberry Pi</strong> integration, <strong>PID</strong> control, and <strong>EKF</strong> fundamentals.</li>
-          </ul>
-        </li>
-
-        <li class="teaching-item">
-          <div class="teach-row">
-            <span class="teach-role">Lab Faculty</span>
-            <span class="teach-sep">•</span>
-            <span class="teach-org">Automotive Cyber Systems Lab, BITS Pilani</span>
-            <span class="teach-year">(2020 – 2024)</span>
-          </div>
-          <ul class="teach-bullets">
-            <li>Conducted hands-on sessions on Automotive Networking, Communication, and Security.</li>
-          </ul>
-        </li>
+  <div class="intro">
+    <div>
+      <h1>Hi, I'm Indu.</h1>
+      <p class="role">PhD student in Computer Science · The George Washington University · advised by Prof. Sibin Mohan</p>
+      <p>I study security and reliability across the autonomous-driving pipeline (perception,
+        localization, prediction and planning), with a current focus on vision-language-action (VLA)
+        driving models and the trajectories they produce. The goal is autonomous vehicles that are
+        not just intelligent, but secure and dependable.</p>
+      <p>I like building things, especially rovers and systems that move and think on their own.
+        I got into security as an undergrad, after a talk by a grey-hat hacker changed how I saw
+        technology. Before my PhD, I spent several years teaching and building automotive
+        cybersecurity labs at BITS Pilani.</p>
+      <ul class="interests">
+        <li>Autonomous driving security</li>
+        <li>VLA driving models</li>
+        <li>Trajectory safety</li>
+        <li>V2X security</li>
+        <li>Sensor security</li>
+        <li>In-vehicle networks</li>
+        <li>3D perception</li>
       </ul>
-    </section>
-
-    <section class="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Professional Experience</h2>
-
-      <ul class="exp-list">
-        <li class="exp-item">
-          <div class="exp-row">
-            <span class="exp-role">Visiting Faculty</span>
-            <span class="exp-sep">•</span>
-            <span class="exp-org">Birla Institute of Technology and Science</span>
-            <span class="exp-year">(2022 – 2024)</span>
-          </div>
-          <ul class="exp-bullets">
-              <li><strong>Designed</strong> labs on <strong>CAN</strong>, <strong>CAN-FD</strong>, <strong>LIN</strong>, and <strong>Ethernet</strong> including monitoring, simulation, signal tracking, scripting, automation, and data logging.</li>
-            <li><strong>Built</strong> <strong>CAN fuzzing</strong> environments, analyzed outcomes, and documented issues.</li>
-            <li>Introduced <strong>BITLabs</strong> for secure remote access to physical lab setups.</li>
-            <li>Configured and visualized <strong>LiDAR</strong> setups.</li>
-            <li>Developed a <strong>CAN exploitation</strong> experiment with capture and reverse engineering via <strong>PCAN View</strong>.</li>
-            <li>Collaborated with <strong>Intrepid Control Systems</strong> on vehicle networking projects.</li>
-            <li>Mentored projects on <strong>CAN Firewall</strong>, <strong>Message Authentication</strong>, <strong>TCU watermarking</strong>, <strong>FOTA</strong>, and secure ECU updates.</li>
-          </ul>
-        </li>
-
-        <li class="exp-item">
-          <div class="exp-row">
-            <span class="exp-role">Instructor (Deputed in BITS Pilani)</span>
-            <span class="exp-sep">•</span>
-            <span class="exp-org">ReynLab by Sirius Motorsports</span>
-            <span class="exp-year">(2020 – 2022)</span>
-          </div>
-          <ul class="exp-bullets">
-              <li><strong>Built</strong> an <strong>Automotive Cyber Systems</strong> lab for working professionals with applied course materials.</li>
-              <li><strong>Developed</strong> <strong>CAN exploitation</strong> setups on <strong>Instrumentation Cluster</strong> and tapped CAN from steer-by-wire and head unit of a <strong>Skoda</strong> with a team of 3.</li>
-          </ul>
-        </li>
-
-        <li class="exp-item">
-          <div class="exp-row">
-            <span class="exp-role">Service Desk Associate (Deputed in Wipro Technologies)</span>
-            <span class="exp-sep">•</span>
-            <span class="exp-org">Scoop Technologies</span>
-            <span class="exp-year">(2019 – 2020)</span>
-          </div>
-          <ul class="exp-bullets">
-              <li><strong>L2 Engineer</strong> handling chat-based support, meeting <strong>SLAs</strong> and ensuring reliable IT operations.</li>
-          </ul>
-        </li>
-
-        <li class="exp-item">
-          <div class="exp-row">
-            <span class="exp-role">Software Trainee</span>
-            <span class="exp-sep">•</span>
-            <span class="exp-org">Aalan Technology</span>
-            <span class="exp-year">(2018 – 2019)</span>
-          </div>
-          <ul class="exp-bullets">
-              <li><strong>Built</strong> applications to <strong>automate</strong> and <strong>streamline</strong> textile industry workflows.</li>
-          </ul>
-        </li>
-
-        <li class="exp-item">
-          <div class="exp-row">
-            <span class="exp-role">System Engineer</span>
-            <span class="exp-sep">•</span>
-            <span class="exp-org">Cognizant Technology Solutions</span>
-            <span class="exp-year">(2016 – 2018)</span>
-          </div>
-          <ul class="exp-bullets">
-              <li><strong>L1 Engineer</strong> ensuring <strong>uptime</strong> and <strong>customer satisfaction</strong> across IT systems and applications.</li>
-          </ul>
-        </li>
-      </ul>
-    </section>
-
-    <section class="connect" aria-labelledby="connect-heading">
-      <h2 id="connect-heading">Connect</h2>
-      <p class="social-links">
-        <a class="icon-link" href="https://github.com/indum8" target="_blank" rel="noopener" aria-label="GitHub profile">
-          <!-- GitHub icon (inline SVG) -->
-          <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M12 .5C5.7.5.7 5.5.7 11.8c0 5 3.2 9.2 7.6 10.7.6.1.8-.3.8-.6v-2.2c-3.1.7-3.7-1.4-3.7-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.1 2.8 2.1 1.6 0 2.3-1.3 3-2 .1-.7.6-1.3 1-1.6-2.5-.3-5.2-1.2-5.2-5.4 0-1.2.4-2.2 1-3-.1-.3-.4-1.6.1-3.3 0 0 .8-.3 3 .9.9-.3 1.9-.5 2.8-.5s1.9.2 2.8.5c2.2-1.2 3-.9 3-.9.5 1.7.2 3 .1 3.3.6.8 1 1.8 1 3 0 4.2-2.8 5.1-5.2 5.4.6.5 1.1 1.4 1.1 2.9v4.3c0 .3.2.7.8.6 4.4-1.5 7.6-5.7 7.6-10.7C23.3 5.5 18.3.5 12 .5z"/>
-          </svg>
-          <span class="sr-only">GitHub</span>
-          <span class="social-label" aria-hidden="true">GitHub</span>
-        </a>
-
-  <a class="icon-link" href="https://www.linkedin.com/in/indumathi-madhu/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-          <!-- LinkedIn icon -->
-          <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.6v2.2h.1c.6-1.1 2-2.2 4.1-2.2 4.4 0 5.3 2.9 5.3 6.7V24H17v-7.7c0-1.8 0-4-2.4-4-2.4 0-2.8 1.9-2.8 3.9V24H7.5V8z"/>
-          </svg>
-          <span class="sr-only">LinkedIn</span>
-          <span class="social-label" aria-hidden="true">LinkedIn</span>
-        </a>
-
-  <a class="icon-link" href="mailto:indumathi.madhu@gwu.edu" aria-label="Email">
-          <!-- Email / mail icon -->
-          <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-          <span class="sr-only">Email</span>
-          <span class="social-label" aria-hidden="true">Email</span>
-        </a>
-      </p>
-    </section>
-  </main>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Indumathi Madhu — Built as a simple static site.</p>
-    </div>
-  </footer>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-  <!-- PDF modal -->
-  <div id="pdf-modal" class="pdf-modal" hidden aria-hidden="true" role="dialog" aria-label="Resume preview">
-    <div class="pdf-modal-backdrop" data-close></div>
-    <div class="pdf-modal-panel">
-      <button class="pdf-modal-close" aria-label="Close">×</button>
-      <div class="pdf-spinner" aria-hidden="true"></div>
-      <iframe class="pdf-iframe" src="" title="Resume PDF" frameborder="0" aria-label="Resume PDF"></iframe>
-      <div class="pdf-modal-actions">
-        <a class="btn" id="pdf-download" href="assets/Indumathi_Madhu_Resume.pdf" download="Indumathi_Madhu_Resume.pdf">Download</a>
+      <div class="links">
+        <a href="mailto:indumathi.madhu@gwu.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.4V17h16V7.4l-8 4.8ZM5.3 7 12 11l6.7-4H5.3Z"/></svg>Email</a>
+        <a href="https://github.com/indum8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/indumathi-madhu/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+        <a href="assets/Indumathi_Madhu_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.5H8V13Zm0 3.5h8V18H8v-1.5Z"/></svg>CV</a>
       </div>
     </div>
+    <img src="assets/portrait-280.jpg" srcset="assets/portrait-280.jpg 1x, assets/portrait-560.jpg 2x" alt="Photo of Indumathi Madhu" width="200" height="250">
   </div>
 
-  <script src="js/main.js"></script>
+  <section id="research">
+    <h2>Research</h2>
+    <div class="entry project">
+      <div class="when">Ongoing</div>
+      <div>
+        <h3>ActionGuard: trajectory safety for VLA driving models</h3>
+        <p class="tags">AutoVLA · NAVSIM · Learned planning</p>
+        <p>How controlled changes to AutoVLA's action tokens affect the decoded trajectory and the
+          driving behavior that follows, studied in AutoVLA and NAVSIM. I'm also designing a learned
+          trajectory-risk monitor, evaluated on safety outcomes, detection performance, false interventions
+          and driving progress.
+          <a href="https://youtu.be/kZjvPO6JF44">Video →</a></p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Ongoing</div>
+      <div>
+        <h3>Security of autonomous-driving pipelines</h3>
+        <p class="tags">Systematization of knowledge</p>
+        <p>A systematization of prediction and planning security that separates weaknesses inside these
+          modules from errors passed down from upstream components. It treats physically plausible
+          road-object manipulation, localization manipulation, and direct input manipulation through
+          compromised ROS nodes as distinct threat models.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Research</div>
+      <div>
+        <h3>OVERTON: misbehavior detection and trust in V2X networks</h3>
+        <p class="tags">XGBoost · Edge ML · V2X</p>
+        <p>An ML-based misbehavior detection and trust framework for V2X networks. It uses XGBoost for
+          vehicle-network anomaly detection, with real-time detection deployed on Raspberry Pi and NVIDIA Jetson Nano.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <h2>Papers &amp; manuscripts</h2>
+
+    <div class="entry">
+      <div class="when">2027</div>
+      <div>
+        <h3>One Swap, Wrong Way: Attacking and Guarding a Driving VLA</h3>
+        <p class="where">Submitted to the NDSS SafeOSE 2027 Open-Source AI Security Hackathon</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">2027</div>
+      <div>
+        <h3>OVERTON: A Machine Learning-Based Misbehavior Detection and Trust Framework for V2X Networks</h3>
+        <p class="where">Submitted to DSN 2027</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">In prep.</div>
+      <div>
+        <h3>SoK: Beyond Perception — Uncovering Blind Spots in Autonomous Driving Security Research</h3>
+        <p class="where">Manuscript in preparation</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+
+    <div class="entry project">
+      <div class="when">Perception</div>
+      <div>
+        <h3>Multimodal 3D detection and vehicle control</h3>
+        <p class="tags">LiDAR · RGB · CNNs</p>
+        <p>Combined LiDAR and RGB data for 3D object detection, and trained CNNs for longitudinal vehicle control.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Perception</div>
+      <div>
+        <h3>Object detection and tracking for emergency braking</h3>
+        <p class="tags">YOLOv8 · Tracking · AEB</p>
+        <p>YOLOv8 detection and tracking for an automatic emergency braking (AEB) prototype.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Robotics</div>
+      <div>
+        <h3>Visual odometry and 3D mapping for rover navigation</h3>
+        <p class="tags">LiDAR · Computer vision · SLAM</p>
+        <p>Visual odometry and SLAM for rover navigation: feature extraction, motion estimation and sparse
+          3D map reconstruction from LiDAR and camera data.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">ML</div>
+      <div>
+        <h3>Machine learning from scratch in JAX</h3>
+        <p class="tags">JAX · Model evaluation</p>
+        <p>Classification and regression models built from scratch, with precision, recall, F1 and confusion
+          matrices implemented and checked, plus cross-validation, hyperparameter tuning, data-leakage
+          diagnostics and image segmentation.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Vehicle security</div>
+      <div>
+        <h3>CAN reverse engineering and vehicle actuation</h3>
+        <p class="tags">CAN · Reverse engineering · Message injection</p>
+        <p>Captured CAN messages directly from vehicle wiring and retransmitted modified messages to test
+          how controllers respond.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">RL</div>
+      <div>
+        <h3>Soft Actor-Critic for simulated racing</h3>
+        <p class="tags">Reinforcement learning</p>
+        <p>Guided coursework on SAC: actor and critic updates, replay buffers and policy evaluation.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Security</div>
+      <div>
+        <h3>AI-based intrusion detection for automotive networks</h3>
+        <p class="tags">Machine learning · Cybersecurity</p>
+        <p>Models trained on in-vehicle network traffic to detect abnormal or unsafe behavior early.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Privacy</div>
+      <div>
+        <h3>Privacy-preserving ITS services with homomorphic encryption</h3>
+        <p class="tags">Privacy · ML · ITS</p>
+        <p>CO<sub>2</sub> prediction on encrypted vehicle data, so the service never sees raw data.</p>
+      </div>
+    </div>
+
+    <div class="entry project">
+      <div class="when">Tooling</div>
+      <div>
+        <h3>BITLabs remote control</h3>
+        <p class="tags">Remote access · Robotics</p>
+        <p>Secure remote access to physical robotics and automotive lab setups.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Teaching &amp; experience</h2>
+
+    <div class="entry">
+      <div class="when">2024 – 2025</div>
+      <div>
+        <h3>Teaching Assistant</h3>
+        <p class="where">Design of Autonomous Systems Lab, The George Washington University</p>
+        <p>Led labs on Python, algorithms, object detection, ROS and Linux. Guided projects on ROS waypoint
+          navigation, traffic sign detection, PID control and EKF fundamentals.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2020 – 2024</div>
+      <div>
+        <h3>Visiting Faculty &amp; Lab Faculty</h3>
+        <p class="where">Automotive Cyber Systems Lab, BITS Pilani</p>
+        <ul>
+          <li>Designed labs on CAN, CAN-FD, LIN and automotive Ethernet: monitoring, simulation, scripting and logging.</li>
+          <li>Built CAN fuzzing and CAN exploitation experiments, and configured LiDAR setups.</li>
+          <li>Mentored student projects on CAN firewalls, message authentication, FOTA and secure ECU updates.</li>
+          <li>Collaborated with Intrepid Control Systems on vehicle networking projects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2020 – 2022</div>
+      <div>
+        <h3>Instructor</h3>
+        <p class="where">ReynLab by Sirius Motorsports (deputed to BITS Pilani)</p>
+        <p>Built an automotive cyber systems lab for working professionals, including CAN exploitation
+          setups on an instrument cluster and a production vehicle.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when">2016 – 2020</div>
+      <div>
+        <h3>Industry</h3>
+        <p class="where">Cognizant · Aalan Technology · Scoop Technologies (Wipro)</p>
+        <p>Systems engineering, application development and IT operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="when">2024 – present</div>
+      <div>
+        <h3>Ph.D. in Computer Science</h3>
+        <p class="where"><a href="https://www.gwu.edu">The George Washington University</a>, Washington, DC · Advisor: Prof. Sibin Mohan</p>
+        <p>Coursework: Robotics Vision and Perception, Machine Learning.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">2020 – 2022</div>
+      <div>
+        <h3>M.Tech. in Software Systems (Cybersecurity)</h3>
+        <p class="where"><a href="https://www.bits-pilani.ac.in/hyderabad/">BITS Pilani</a>, Hyderabad, India · Academic Scholarship, 2020</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">2016 – 2019</div>
+      <div>
+        <h3>M.Sc. in Computer Science</h3>
+        <p class="where"><a href="https://b-u.ac.in">Bharathiar University</a>, Coimbatore, India</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">2013 – 2016</div>
+      <div>
+        <h3>BCA</h3>
+        <p class="where"><a href="https://hindusthan.net">Hindusthan College of Arts and Science</a>, Coimbatore, India</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, C, SQL</dd>
+      <dt>ML</dt><dd>JAX, PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, NumPy, OpenCV</dd>
+      <dt>Autonomy</dt><dd>AutoVLA, NAVSIM, ROS, Waymo datasets, NVIDIA Isaac Sim (learning)</dd>
+      <dt>Perception</dt><dd>Camera/LiDAR fusion, YOLOv8, object tracking, segmentation, SLAM, visual odometry, localization</dd>
+      <dt>Control</dt><dd>CNN-based vehicle control, PID, EKF fundamentals</dd>
+      <dt>Vehicle security</dt><dd>CAN, CAN-FD, LIN, automotive Ethernet, CAN fuzzing, reverse engineering, message injection, intrusion detection, basic DoIP</dd>
+      <dt>Vehicle tools</dt><dd>python-can, can-utils, Kvaser USB-CAN, PCAN-USB, PCAN-View, Vector and Intrepid tools</dd>
+      <dt>Platforms</dt><dd>Linux, Docker, Git, NVIDIA Jetson, Raspberry Pi, Arduino</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Indumathi Madhu</div>
+</footer>
+
 </body>
 </html>
